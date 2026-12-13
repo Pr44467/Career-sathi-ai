@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Roadmap · CareerSaathi AI{% endblock %}
+{% block content %}
+<section class="section narrow">
+  <h1>Your 12-week roadmap</h1>
+  <p class="muted" id="sub">Loading…</p>
+  <div class="card"><div class="row between"><strong>Career readiness tracker</strong><span id="pct">0%</span></div>
+    <div class="bar"><i id="bar" style="width:0%"></i></div><small class="muted" id="count"></small></div>
+  <div class="row between mt"><span id="source" class="badge"></span></div>
+  <div id="weeks" class="mt"></div>
+</section>
+{% endblock %}

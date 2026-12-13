@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Your careers · CareerSaathi AI{% endblock %}
+{% block content %}
+<section class="section">
+  <h1>Career matches for {{ name }}</h1>
+  <p class="muted">AI suggestions based on your profile. Treat them as ideas to explore, not guarantees.</p>
+  <div class="row between"><span id="source" class="badge"></span><button class="btn ghost small" id="regen"><i data-lucide="refresh-cw"></i> Regenerate</button></div>
+  <div id="cards" class="grid3"></div>
+</section>
+<section class="section">
+  <div class="card" id="whatif">
+    <h2><i data-lucide="flask-conical"></i> What-If Career Simulator</h2>
+    <p class="muted">Change your interests or goal and preview new suggestions. Nothing is saved until you apply the scenario.</p>
+    <div class="chips" id="wi-areas">{% for a in options.areas_of_interest %}<label class="chip"><input type="checkbox" value="{{ a }}"><span>{{ a }}</span></label>{% endfor %}</div>
+    <label class="field">Goal for this scenario<input id="wi-goal" maxlength="400" placeholder="e.g. I want a creative job with less coding"></label>
+    <div class="row"><button class="btn primary" id="wi-run">Simulate</button><button class="btn ghost hidden" id="wi-apply">Apply this scenario</button></div>
+    <div id="wi-out" class="grid3 mt"></div>
+  </div>
+</section>
+{% endblock %}

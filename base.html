@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}CareerSaathi AI{% endblock %}</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+<script src="https://unpkg.com/lucide@latest"></script>
+{% block head %}{% endblock %}
+</head>
+<body data-page="{{ page }}">
+<header class="nav">
+  <a class="logo" href="{{ url_for('index') }}"><i data-lucide="compass"></i> CareerSaathi <span>AI</span></a>
+  <button class="burger" aria-label="Menu" onclick="document.body.classList.toggle('menu-open')"><i data-lucide="menu"></i></button>
+  <nav>
+    <a href="{{ url_for('index') }}" class="{{ 'on' if page=='home' }}">Home</a>
+    <a href="{{ url_for('assessment') }}" class="{{ 'on' if page=='assessment' }}">Assessment</a>
+    <a href="{{ url_for('recommendations_page') }}" class="{{ 'on' if page=='recommendations' }}">Careers</a>
+    <a href="{{ url_for('skills_page') }}" class="{{ 'on' if page=='skills' }}">Skill gap</a>
+    <a href="{{ url_for('roadmap_page') }}" class="{{ 'on' if page=='roadmap' }}">Roadmap</a>
+    <a href="{{ url_for('explorer_page') }}" class="{{ 'on' if page=='explorer' }}">Explorer</a>
+    <form action="{{ url_for('restart') }}" method="post" onsubmit="return confirm('Start over? Your current answers and progress will be cleared.')"><button class="link-btn" type="submit"><i data-lucide="rotate-ccw"></i> Restart</button></form>
+  </nav>
+</header>
+<main>{% block content %}{% endblock %}</main>
+<footer class="footer">
+  <div><strong>CareerSaathi AI</strong><br><small>Suggestions are starting points for exploration. They are not guarantees of jobs or salaries, and not a validated assessment.</small></div>
+  <div class="flinks"><a href="{{ url_for('info_page', name='about') }}">About</a><a href="{{ url_for('info_page', name='contact') }}">Contact</a><a href="{{ url_for('info_page', name='privacy') }}">Privacy</a></div>
+</footer>
+<div id="loader" class="overlay hidden" role="status" aria-live="polite"><div class="spinner"></div><p id="loader-text">Working on it…</p></div>
+<div id="toasts"></div>
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

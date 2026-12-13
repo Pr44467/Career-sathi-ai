@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Assessment · CareerSaathi AI{% endblock %}
+{% macro checks(name, items) %}<div class="chips" data-name="{{ name }}">{% for i in items %}<label class="chip"><input type="checkbox" value="{{ i }}"><span>{{ i }}</span></label>{% endfor %}</div>{% endmacro %}
+{% macro radios(name, items) %}<div class="chips" data-radio="{{ name }}">{% for i in items %}<label class="chip"><input type="radio" name="{{ name }}" value="{{ i }}"><span>{{ i }}</span></label>{% endfor %}</div>{% endmacro %}
+{% block content %}
+<section class="section narrow">
+  <h1>Student assessment</h1>
+  <p class="muted">Three short steps. Fields marked * are required.</p>
+  <div class="samples card"><strong>Just demoing?</strong> Try a sample student:
+    {% for key, name in samples.items() %}<button class="btn ghost small" data-sample="{{ key }}">{{ name }}</button>{% endfor %}</div>
+  <div class="stepper"><span class="dot on" data-dot="1">1 About you</span><span class="dot" data-dot="2">2 Skills &amp; interests</span><span class="dot" data-dot="3">3 Preferences</span></div>
+  <form id="form" novalidate class="card">
+    <div class="step" data-step="1">
+      <label class="field">Your name *<input id="name" maxlength="60" autocomplete="name"><em class="err" data-err="name"></em></label>
+      <label class="field">College degree *<select id="degree"><option value="">Select…</option>{% for o in options.degree %}<option>{{ o }}</option>{% endfor %}</select><em class="err" data-err="degree"></em></label>
+      <label class="field">Branch or specialization *<input id="branch" maxlength="80" placeholder="e.g. Computer Science"><em class="err" data-err="branch"></em></label>
+      <label class="field">Current academic year *<select id="year"><option value="">Select…</option>{% for o in options.year %}<option>{{ o }}</option>{% endfor %}</select><em class="err" data-err="year"></em></label>
+    </div>
+    <div class="step hidden" data-step="2">
+      <div class="field">Academic interests * {{ checks('academic_interests', options.academic_interests) }}<em class="err" data-err="academic_interests"></em></div>
+      <div class="field">Areas of interest * {{ checks('areas_of_interest', options.areas_of_interest) }}<em class="err" data-err="areas_of_interest"></em></div>
+      <div class="field">Technical skills you have {{ checks('technical_skills', options.technical_skills) }}<em class="err" data-err="technical_skills"></em></div>
+      <div class="field">Non-technical skills you have {{ checks('non_technical_skills', options.non_technical_skills) }}</div>
+    </div>
+    <div class="step hidden" data-step="3">
+      <div class="field">Preferred working environment * {{ radios('work_environment', options.work_environment) }}<em class="err" data-err="work_environment"></em></div>
+      <div class="field">Preferred learning style * {{ radios('learning_style', options.learning_style) }}<em class="err" data-err="learning_style"></em></div>
+      <label class="field">Your career goals *<textarea id="career_goals" rows="3" maxlength="400" placeholder="e.g. I want to build apps that help people save time."></textarea><em class="err" data-err="career_goals"></em></label>
+    </div>
+    <div class="row between">
+      <button type="button" class="btn ghost" id="back">Back</button>
+      <button type="button" class="btn primary" id="next">Next</button>
+    </div>
+  </form>
+</section>
+{% endblock %}

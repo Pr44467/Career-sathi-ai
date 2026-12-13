@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Skill gap · CareerSaathi AI{% endblock %}
+{% block head %}<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>{% endblock %}
+{% block content %}
+<section class="section">
+  <h1>Skill gap analyzer</h1>
+  <p class="muted" id="sub">Loading…</p>
+  <div class="grid3" id="stats"></div>
+  <div class="grid2 mt">
+    <div class="card"><h3>Skills you have vs. need</h3><div class="chartbox"><canvas id="c1"></canvas></div></div>
+    <div class="card"><h3>Coverage</h3><div class="chartbox"><canvas id="c2"></canvas></div></div>
+  </div>
+  <div class="grid2 mt">
+    <div class="card"><h3>Existing skills</h3><div id="have" class="tags"></div><h3 class="mt">Other skills you bring</h3><div id="other" class="tags"></div></div>
+    <div class="card"><h3>Skills to improve</h3><p class="muted small">Soft skills this career values that you did not select.</p><div id="improve" class="tags"></div></div>
+  </div>
+  <div class="card mt"><h3>Learning priorities</h3><div id="prio"></div>
+    <a class="btn primary mt" href="{{ url_for('roadmap_page') }}">Build my 12-week roadmap <i data-lucide="arrow-right"></i></a></div>
+</section>
+{% endblock %}

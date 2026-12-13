@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <p class="tag">Discover Your Potential. Build Your Future.</p>
+  <h1>Your Future, Your Career, Your Roadmap.</h1>
+  <p class="lead">Tell us about your studies, skills and interests. CareerSaathi AI suggests three career paths, shows the skills you still need, and builds a 12-week plan you can tick off.</p>
+  <div class="row">
+    <a class="btn primary big" href="{{ url_for('assessment') }}">Get started <i data-lucide="arrow-right"></i></a>
+    <a class="btn ghost big" href="{{ url_for('explorer_page') }}">Explore careers</a>
+  </div>
+  <p class="muted small">Takes about 3 minutes. No sign-up.</p>
+</section>
+<section class="section"><h2>What you get</h2>
+  <div class="grid3">
+    <div class="card"><i data-lucide="sparkles"></i><h3>AI Career Advisor</h3><p>Three careers matched to your profile, with reasons, skills and beginner projects.</p></div>
+    <div class="card"><i data-lucide="bar-chart-3"></i><h3>Skill Gap Analyzer</h3><p>See which skills you already have, which are missing and what to learn first.</p></div>
+    <div class="card"><i data-lucide="map"></i><h3>12-week Roadmap</h3><p>Weekly topics, exercises, mini projects and milestones tailored to how you learn.</p></div>
+    <div class="card"><i data-lucide="flask-conical"></i><h3>What-If Simulator</h3><p>Change your interests or goals and see how your suggestions change.</p></div>
+    <div class="card"><i data-lucide="check-circle-2"></i><h3>Readiness Tracker</h3><p>Tick off tasks and watch your career readiness grow.</p></div>
+    <div class="card"><i data-lucide="git-compare"></i><h3>Career Explorer</h3><p>Compare careers side by side in simple language.</p></div>
+  </div>
+</section>
+<section class="section"><h2>How it works</h2>
+  <ol class="steps">
+    <li><strong>Answer a short assessment</strong><span>Your degree, skills, interests and how you like to learn.</span></li>
+    <li><strong>Review your career matches</strong><span>Pick the path that feels right, or try the What-If simulator.</span></li>
+    <li><strong>Close the gap</strong><span>Follow your roadmap and track your progress week by week.</span></li>
+  </ol>
+</section>
+<section class="section"><h2>Made for college students</h2>
+  <div class="grid3">
+    <div class="card"><h3>Clarity</h3><p>Stop guessing which path fits you and see options in plain language.</p></div>
+    <div class="card"><h3>Practical</h3><p>Every path comes with beginner projects you can start this week.</p></div>
+    <div class="card"><h3>Honest</h3><p>No promises about jobs or salaries, just a clear next step.</p></div>
+  </div>
+</section>
+{% endblock %}
